@@ -1,0 +1,22 @@
+name: migrate-urls
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rewrite site URLs to the root domain
+        run: |
+          set -e
+          sed -i 's|https://talqa-eg.github.io/talqa/|https://talqa-eg.github.io/|g' index.html sitemap.xml robots.txt
+          sed -i 's|<lastmod>2026-12-04</lastmod>|<lastmod>2026-12-05</lastmod>|' sitemap.xml
+          if grep -q 'talqa-eg.github.io/talqa/' index.html sitemap.xml robots.txt; then echo 'leftover old URL'; exit 1; fi
+          git config user.name "talqa-bot"
+          git config user.email "talqa-bot@users.noreply.github.com"
+          git rm .github/workflows/migrate-urls.yml
+          git add -A
+          git commit -m "Point canonical, sitemap, robots and structured data at the root domain"
+          git push
