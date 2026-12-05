@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://talqa-eg.github.io/talqa/sitemap.xml
+Sitemap: https://talqa-eg.github.io/sitemap.xml
