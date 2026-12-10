@@ -1,20 +1,20 @@
 {
-  "fetched_at": "2026-12-10T15:01:10.100Z",
-  "refreshed_at": "2026-12-10T15:01:10.100Z",
+  "fetched_at": "2026-12-10T16:50:54.626Z",
+  "refreshed_at": "2026-12-10T16:50:54.626Z",
   "values": {
     "gold_usd_oz": {
-      "value": 3782.580078,
+      "value": 3734.409912,
       "source": "https://api.gold-api.com/price/XAU",
-      "at": "2026-12-10T05:57:07Z",
+      "at": "2026-12-10T16:50:53Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-10T05:57:22.968Z"
+      "fetched_at": "2026-12-10T16:50:54.626Z"
     },
     "usd_egp": {
       "value": 54.072342,
       "source": "https://open.er-api.com/v6/latest/USD",
       "at": "2026-12-10T00:02:32.000Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-10T15:01:10.100Z"
+      "fetched_at": "2026-12-10T16:50:54.626Z"
     },
     "fx_rates": {
       "value": {
@@ -188,27 +188,25 @@
       "source": "https://open.er-api.com/v6/latest/USD",
       "at": "2026-12-10T00:02:32.000Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-10T15:01:10.100Z"
+      "fetched_at": "2026-12-10T16:50:54.626Z"
     },
     "egp_per_gram": {
       "computed": true,
-      "k24": 6576,
-      "k21": 5754,
-      "k18": 4932,
-      "k14": 3836,
-      "gold_pound_21": 46031,
-      "at": "2026-12-10T05:57:07Z",
+      "k24": 6492,
+      "k21": 5681,
+      "k18": 4869,
+      "k14": 3787,
+      "gold_pound_21": 45445,
+      "at": "2026-12-10T16:50:53Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-10T15:01:10.100Z",
+      "fetched_at": "2026-12-10T16:50:54.626Z",
       "computed_from": {
-        "gold_at": "2026-12-10T05:57:07Z",
+        "gold_at": "2026-12-10T16:50:53Z",
         "fx_at": "2026-12-10T00:02:32.000Z"
       }
     }
   },
-  "errors": {
-    "gold_usd_oz": "fetch failed"
-  },
+  "errors": {},
   "notes": {
     "scope": "Market data only: global gold ounce in USD and the USD/EGP market rate. Jewellers gold, official CBE rates and fuel prices are dated snapshots and are never written by this job.",
     "formula": "egp_per_gram = ounce_usd / 31.1034768 * usd_egp * karat / 24"
