@@ -1,20 +1,20 @@
 {
-  "fetched_at": "2026-12-16T15:00:03.133Z",
-  "refreshed_at": "2026-12-16T15:00:03.133Z",
+  "fetched_at": "2026-12-16T15:52:29.603Z",
+  "refreshed_at": "2026-12-16T15:52:29.603Z",
   "values": {
     "gold_usd_oz": {
-      "value": 3644.72998,
+      "value": 3629.550049,
       "source": "https://api.gold-api.com/price/XAU",
-      "at": "2026-12-16T14:59:35Z",
+      "at": "2026-12-16T15:52:05Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-16T15:00:03.133Z"
+      "fetched_at": "2026-12-16T15:52:29.603Z"
     },
     "usd_egp": {
       "value": 54.243576,
       "source": "https://open.er-api.com/v6/latest/USD",
       "at": "2026-12-16T00:02:31.000Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-16T15:00:03.133Z"
+      "fetched_at": "2026-12-16T15:52:29.603Z"
     },
     "fx_rates": {
       "value": {
@@ -188,20 +188,20 @@
       "source": "https://open.er-api.com/v6/latest/USD",
       "at": "2026-12-16T00:02:31.000Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-16T15:00:03.133Z"
+      "fetched_at": "2026-12-16T15:52:29.603Z"
     },
     "egp_per_gram": {
       "computed": true,
-      "k24": 6356,
-      "k21": 5562,
-      "k18": 4767,
-      "k14": 3708,
-      "gold_pound_21": 44494,
-      "at": "2026-12-16T14:59:35Z",
+      "k24": 6330,
+      "k21": 5539,
+      "k18": 4747,
+      "k14": 3692,
+      "gold_pound_21": 44309,
+      "at": "2026-12-16T15:52:05Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-16T15:00:03.133Z",
+      "fetched_at": "2026-12-16T15:52:29.603Z",
       "computed_from": {
-        "gold_at": "2026-12-16T14:59:35Z",
+        "gold_at": "2026-12-16T15:52:05Z",
         "fx_at": "2026-12-16T00:02:31.000Z"
       }
     }
