@@ -18,6 +18,8 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-1D3ZJJ9M7J');
 </script>
+<!-- GoatCounter (visitor counter) -->
+<script data-goatcounter="https://talqa.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <meta name="google-site-verification" content="zCY9j1lMaahN1eaE8xdqDWACMkmFm_75qd6YfRr3EUo" />
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="طلقة">
@@ -187,9 +189,13 @@ footer{border-top:1px solid var(--line)}
 
 <div class="ad" data-slot="footer" aria-label="مساحة إعلانية"><span>مساحة إعلانية · راعي طلقة</span></div>
 <div class="srcs">
+  <div id="visits" style="margin-bottom:10px">عدد الزوار: —</div>
   المصادر: الأونصة <a href="https://api.gold-api.com/price/XAU">gold-api.com</a> · العملات <a href="https://open.er-api.com/v6/latest/USD">open.er-api.com</a> · الصاغة <a href="https://dahabchart.com/news/gold-price-today">دهب تشارت</a> و<a href="https://www.elbalad.news/7223551">البلد</a> · البنك المركزي <a href="https://www.cbe.org.eg/ar/economic-research/statistics/cbe-exchange-rates">cbe.org.eg</a> و<a href="https://bankfxapi.com/bank/19">BankFXApi</a> · الوقود <a href="https://www.banker.news/169239">بنكر نيوز</a> و<a href="https://banklive.net/ar/petroleum-price">بنك لايف</a>.
   <br>الأونصة والعملات بتتحدّث لوحدها وأنت فاتح الصفحة. الصاغة والبنك المركزي والوقود لقطات مؤرخة. معلومات فقط، مش نصيحة استثمار.
 </div>
+<script>
+fetch('https://talqa.goatcounter.com/counter/TOTAL.json').then(function(r){return r.json()}).then(function(d){var n=parseInt(String(d.count).replace(/[^0-9]/g,''),10);if(!isNaN(n))document.getElementById('visits').textContent='عدد الزوار: '+n.toLocaleString('en-US')}).catch(function(){});
+</script>
 </main>
 
 <script>
