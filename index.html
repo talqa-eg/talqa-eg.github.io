@@ -194,7 +194,7 @@ footer{border-top:1px solid var(--line)}
   <br>الأونصة والعملات بتتحدّث لوحدها وأنت فاتح الصفحة. الصاغة والبنك المركزي والوقود لقطات مؤرخة. معلومات فقط، مش نصيحة استثمار.
 </div>
 <script>
-fetch('https://talqa.goatcounter.com/counter/TOTAL.json').then(function(r){return r.json()}).then(function(d){var n=parseInt(String(d.count).replace(/[^0-9]/g,''),10);if(!isNaN(n))document.getElementById('visits').textContent='عدد الزوار: '+n.toLocaleString('en-US')}).catch(function(){});
+fetch('https://talqa.goatcounter.com/counter/TOTAL.json?start=1970-01-01').then(function(r){return r.json()}).then(function(d){var n=parseInt(String(d.count).replace(/[^0-9]/g,''),10);if(!isNaN(n))document.getElementById('visits').textContent='عدد الزوار: '+n.toLocaleString('en-US')}).catch(function(){});
 </script>
 </main>
 
