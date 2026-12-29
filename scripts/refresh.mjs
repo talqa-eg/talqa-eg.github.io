@@ -162,7 +162,11 @@ const e2 = out.values.egp_per_gram;
 const ag2 = out.values.egp_per_gram_silver;
 if (g2 && u2 && e2) {
   const point = { d: cairoDay, xau: Math.round(g2.value * 100) / 100, usd: Math.round(u2.value * 10000) / 10000, k21: e2.k21, k24: e2.k24 };
-  if (ag2) { point.xag = Math.round(ag2.value * 100) / 100; point.g999 = ag2.g999; }
+  if (ag2) {
+    const agOz = out.values.silver_usd_oz;
+    if (agOz && agOz.value) point.xag = Math.round(agOz.value * 100) / 100;
+    point.g999 = ag2.g999;
+  }
   const i = hist.points.findIndex((p) => p && p.d === cairoDay);
   if (i >= 0) hist.points[i] = point; else hist.points.push(point);
   hist.points.sort((a, b) => String(a.d).localeCompare(String(b.d)));
