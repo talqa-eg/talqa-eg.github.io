@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T22:15:36.942Z",
+ "updated": "2026-12-29T22:47:21.991Z",
  "note": "Daily close of the market data written by scripts/refresh.mjs. One point per Cairo day (last run of the day).",
  "points": [
   {
