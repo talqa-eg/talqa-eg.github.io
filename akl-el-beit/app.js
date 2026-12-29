@@ -297,13 +297,13 @@ function renderRecipe(id){
     var ing = ING[it.id]; if(!ing) return "";
     var off = S.removed.indexOf(it.id) > -1;
     var avail = has(it.id);
-    var subs = subsFor(it.id).filter(function(s){ return !has(s[0]); });
+    var subs = subsFor(it.id).slice().sort(function(a,b){ return (has(b[0])?1:0) - (has(a[0])?1:0); });
     return '<li class="irow' + (off ? " off" : "") + (avail || it.opt ? "" : " miss") + '">' +
       '<div class="irow-main"><span class="ie">' + ing.e + '</span><span class="iname">' + esc(ing.n) +
         (it.opt ? ' <em class="opt">اختياري</em>' : "") + (it.note ? ' <em class="note">' + esc(it.note) + "</em>" : "") + "</span>" +
         '<span class="iqty">' + fmtQty(it.q * k, it.u) + "</span>" +
         '<button class="x" data-remove="' + it.id + '" aria-label="شيل">' + (off ? "↺" : "✕") + "</button></div>" +
-      ((off || (!avail && !it.opt)) && subs.length ? '<div class="subs">بدّلها بـ: ' + subs.map(function(s){ return esc(ING[s[0]].n) + " (" + esc(s[1]) + ")"; }).join(" · ") + "</div>" : "") +
+      ((off || (!avail && !it.opt)) && subs.length ? '<div class="subs">بدّلها بـ: ' + subs.slice(0,2).map(function(s){ return esc(ING[s[0]].n) + (has(s[0]) ? " ✓ عندك" : ""); }).join(" · ") + "</div>" : "") +
       "</li>";
   }).join("");
   var steps = r.steps.map(function(st, i){
@@ -549,6 +549,13 @@ function updateResults(){
   var d = document.getElementById("daily");
   if(d) d.outerHTML = dailyHtml(dailyPick());
 }
+function updateJump(){
+  var b = document.getElementById("jump");
+  if(!b) return;
+  var show = S.view === "home" && S.have.length > 1;
+  b.hidden = !show;
+  if(show) b.textContent = "شوف " + results().length + " وصفة ↓";
+}
 function render(){
   var y = window.scrollY;
   document.querySelectorAll(".tabs button").forEach(function(b){
@@ -559,12 +566,13 @@ function render(){
   else if(S.view === "plan") renderPlan();
   else renderLeft();
   window.scrollTo(0, y);
+  updateJump();
   save();
 }
 function refreshPicker(){
   var p = document.getElementById("picked"); if(p) p.innerHTML = pickedBar();
   var g = document.querySelector(".grid"); if(g) g.innerHTML = ingChips();
-  updateResults();
+  updateResults(); updateJump();
 }
 
 document.addEventListener("click", function(e){
@@ -661,6 +669,10 @@ document.addEventListener("input", function(e){
   if(e.target.id === "q"){ S.q = e.target.value; var g = document.querySelector(".grid"); if(g) g.innerHTML = ingChips(); updateResults(); }
 });
 document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
+document.getElementById("jump").addEventListener("click", function(){
+  var rb = document.querySelector(".resbar");
+  if(rb) rb.scrollIntoView({behavior:"smooth", block:"start"});
+});
 $("#resetBtn").addEventListener("click", function(){
   S.have = ["salt","water","oil"]; S.time = 0; S.diets = []; S.onepot = false; S.econ = false; S.q = "";
   save(); render(); toast("اتمسح — ابدأ من الأول");

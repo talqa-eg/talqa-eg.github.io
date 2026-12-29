@@ -209,3 +209,9 @@ button{font-family:inherit;font-size:inherit;color:inherit;background:none;borde
 }
 #toast.show{opacity:1;transform:translate(-50%,0)}
 .swapbox{margin-top:14px;background:#fdf4e3;border:1px solid #efdcb9;color:#7a5a1d;border-radius:12px;padding:9px 11px;font-size:12.8px}
+#jump{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:calc(78px + env(safe-area-inset-bottom));z-index:35;
+  background:var(--green);color:#fff;border-radius:999px;padding:11px 20px;font-size:13.5px;font-weight:700;
+  box-shadow:0 8px 22px rgba(31,107,74,.32)
+}
+#jump[hidden]{display:none}
