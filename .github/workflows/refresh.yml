@@ -24,11 +24,11 @@ jobs:
           node-version: '20'
       - name: Fetch public data
         run: node scripts/refresh.mjs
-      - name: Commit data.json when it changed
+      - name: Commit data.json and history.json when they changed
         run: |
           git config user.name "talqa-bot"
           git config user.email "talqa-bot@users.noreply.github.com"
-          git add data.json
+          git add data.json history.json
           if git diff --quiet --cached; then
             echo "no change"
             exit 0
