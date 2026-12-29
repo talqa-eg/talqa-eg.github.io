@@ -6,6 +6,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const OUT = 'data.json';
+const HIST = 'history.json';
 
 const num = (v) => {
   const n = Number(v);
@@ -94,6 +95,21 @@ if (egp && egp > 10 && egp < 200) {
   out.errors.usd_egp = fx.error || 'value failed the sanity check';
 }
 
+// 2b) Global silver ounce, USD.
+const silver = await getJson('https://api.gold-api.com/price/XAG');
+const agUsd = silver.json ? num(silver.json.price) : null;
+if (agUsd && agUsd > 3 && agUsd < 1000) {
+  out.values.silver_usd_oz = {
+    value: agUsd,
+    source: 'https://api.gold-api.com/price/XAG',
+    at: silver.json.updatedAt || now,
+    at_kind: 'source',
+    fetched_at: now,
+  };
+} else {
+  out.errors.silver_usd_oz = silver.error || 'value failed the sanity check';
+}
+
 // 3) Gold per gram in EGP, computed from the two values above.
 const g = out.values.gold_usd_oz;
 const u = out.values.usd_egp;
@@ -113,5 +129,44 @@ if (g && u && g.value && u.value) {
   };
 }
 
+// 4) Silver per gram in EGP (999 and 925).
+const ag = out.values.silver_usd_oz;
+if (ag && u && ag.value && u.value) {
+  const s999 = (ag.value / 31.1034768) * u.value;
+  out.values.egp_per_gram_silver = {
+    computed: true,
+    g999: Math.round(s999 * 100) / 100,
+    g925: Math.round(s999 * 0.925 * 100) / 100,
+    at: ag.at,
+    at_kind: 'source',
+    fetched_at: now,
+    computed_from: { silver_at: ag.at, fx_at: u.at },
+  };
+}
+
 writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n');
+
+// 5) history.json: one point per Cairo day (last successful run of the day wins).
+// Only real parsed values are written; a failed source keeps the day as it was.
+const cairoDay = new Date(Date.now() + 2 * 3600 * 1000).toISOString().slice(0, 10);
+let hist = { updated: now, note: 'Daily point per Cairo day, written by scripts/refresh.mjs from the same parsed values as data.json.', points: [] };
+if (existsSync(HIST)) {
+  try {
+    const prevH = JSON.parse(readFileSync(HIST, 'utf8'));
+    if (Array.isArray(prevH.points)) hist = { ...prevH, points: prevH.points };
+  } catch {}
+}
+const g2 = out.values.gold_usd_oz;
+const u2 = out.values.usd_egp;
+const e2 = out.values.egp_per_gram;
+const ag2 = out.values.egp_per_gram_silver;
+if (g2 && u2 && e2) {
+  const point = { d: cairoDay, xau: Math.round(g2.value * 100) / 100, usd: Math.round(u2.value * 10000) / 10000, k21: e2.k21, k24: e2.k24 };
+  if (ag2) { point.xag = Math.round(ag2.value * 100) / 100; point.g999 = ag2.g999; }
+  const i = hist.points.findIndex((p) => p && p.d === cairoDay);
+  if (i >= 0) hist.points[i] = point; else hist.points.push(point);
+  hist.points.sort((a, b) => String(a.d).localeCompare(String(b.d)));
+  hist.updated = now;
+  writeFileSync(HIST, JSON.stringify(hist, null, 1) + '\n');
+}
 console.log(JSON.stringify(out, null, 2));

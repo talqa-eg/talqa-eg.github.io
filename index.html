@@ -106,16 +106,28 @@ footer{border-top:1px solid var(--line)}
 .err{color:var(--down)}
 .ad{margin:28px 0 0;border:1px dashed #3a3a42;border-radius:16px;min-height:90px;display:flex;align-items:center;justify-content:center;color:#6d6a63;font-size:12px;letter-spacing:.02em;background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(255,255,255,.015) 10px 20px)}
 .ad span{padding:0 12px;text-align:center}
+.chart{padding:12px 16px 0}
+.chart svg{width:100%;height:172px;display:block}
+.ax{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);padding:6px 16px 12px;border-bottom:1px solid var(--line)}
+.alertbar{display:none;margin-top:14px;border:1px solid rgba(240,180,41,.5);border-radius:16px;padding:12px 14px;background:linear-gradient(160deg,#2a2208,#141417 70%);font-size:14px}
+.alertbar.on{display:block}
+.alertbar b{color:var(--gold2)}
+.alertbar .x{float:inline-end;background:none;border:0;color:var(--mute);font:inherit;font-size:13px;cursor:pointer;padding:0 4px}
+.btn{min-height:44px;background:var(--gold);color:#1a1405;border:1px solid var(--gold);border-radius:12px;font:inherit;font-weight:800;cursor:pointer;padding:0 14px}
+.btn.ghost{background:var(--bg);color:var(--mute);border-color:var(--line)}
+.row .x{background:none;border:1px solid var(--line);color:var(--mute);border-radius:10px;font:inherit;font-size:12px;padding:6px 10px;cursor:pointer}
+.row .x:hover{color:var(--down);border-color:var(--down)}
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
   <div class="logo">طلقة<i>.</i></div>
-  <nav><a href="#gold">الذهب</a><a href="#fx">العملات</a><a href="#fuel">الوقود</a><a href="#calc">الحاسبات</a></nav>
+  <nav><a href="#gold">الذهب</a><a href="#silver">الفضة</a><a href="#history">التاريخ</a><a href="#fx">العملات</a><a href="#fuel">الوقود</a><a href="#calc">الحاسبات</a><a href="#alert">تنبيه</a></nav>
   <div class="live" id="liveState"><span class="dot"></span><span id="liveTxt">جارٍ التحميل</span></div>
 </div></header>
 
 <main class="wrap">
+<div class="alertbar" id="alertBar" role="status" aria-live="polite"></div>
 <div class="hero">
   <h1>أسعار مصر <em>بسرعة الطلقة</em></h1>
   <p>الذهب والدولار والعملات والبنزين. كل رقم جنبه مصدره ووقت تحديثه، وأي رقم محسوب مكتوب عليه إنه محسوب.</p>
@@ -140,6 +152,23 @@ footer{border-top:1px solid var(--line)}
   <h2>الذهب في مصر <span>الصاغة: لقطة الثلاثاء 29 ديسمبر 2026 · دهب تشارت (مطابقة للبلد)</span></h2>
   <div class="card" id="goldRows"></div>
   <div class="card"><div class="note">الأسعار للجرام قبل الضريبة والمصنعية. «المحسوب» = الأونصة العالمية ÷ 31.1035 × سعر الدولار × العيار ÷ 24، وهو مؤشر مش سعر بيع. عيار 24 وعيار 14 محسوبين من عيار 21. دهب تشارت 9:00 ص ومباشر 8:18 ص: عيار 21 بسعر 5,612 وعيار 18 بسعر 4,811 والجنيه الذهب 44,899. مصراوي 8:46 ص سجل 5,615 والجنيه 44,920، واليوم السابع سجل أقل عند 5,595. الأونصة لسه حوالي 3,616. الفروق صغيرة وبتختلف من محل لمحل.</div></div>
+</section>
+
+<section id="silver">
+  <h2>الفضة <span id="agStamp">مباشر من الأونصة العالمية</span></h2>
+  <div class="card" id="agRows"></div>
+  <div class="card"><div class="note">الفضة محسوبة من أونصة الفضة العالمية × سعر الدولار. مفيش عندنا لقطة صاغة للفضة زي الدهب، فالأرقام دي سعر المعدن قبل مصنعية المحل، ومصنعية الفضة نسبة أكبر من الدهب لأن سعر الجرام صغير.</div></div>
+</section>
+
+<section id="history">
+  <h2>تاريخ السعر <span id="histStamp">—</span></h2>
+  <div class="card">
+    <div class="calc" style="grid-template-columns:1fr;padding-bottom:0"><div class="seg" id="hSeg"></div></div>
+    <div class="chart" id="hChart"></div>
+    <div class="ax" id="hAx"></div>
+    <div id="hRows"></div>
+  </div>
+  <div class="card"><div class="note" id="histNote">الرسمة لسعر جرام عيار ٢١ المحسوب من الأونصة العالمية × سعر الدولار، وهو نفس الرقم المكتوب «محسوب من الأونصة» في قسم الذهب. سعر الصاغة بيزيد عليه فرق السوق. التاريخ بيبدأ من أول يوم اتسجلت فيه الأسعار وبيكبر لوحده كل يوم.</div></div>
 </section>
 
 <div class="ad" data-slot="between-gold-fx" aria-label="مساحة إعلانية"><span>مساحة إعلانية · راعي طلقة</span></div>
@@ -185,6 +214,37 @@ footer{border-top:1px solid var(--line)}
       <div><label>اللترات</label><input id="fl" type="number" inputmode="decimal" value="40" min="0"></div></div></div>
     <div class="out"><div class="sub" style="margin:0">التكلفة</div><div class="big"><span class="n" id="fv">—</span><small>جنيه</small></div></div>
   </div></div>
+  <div class="card"><div class="calc">
+    <div><h3 style="font-size:16px;margin-bottom:10px">حاسبة البيع والكسر</h3>
+      <label>العيار</label><div class="seg" id="sSeg"></div>
+      <div class="two" style="margin-top:10px"><div><label>الوزن (جرام)</label><input id="sw" type="number" inputmode="decimal" value="10" min="0"></div>
+      <div><label>سعر شراء الجرام (اختياري)</label><input id="sb" type="number" inputmode="decimal" value="" min="0" placeholder="اللي دفعته"></div></div>
+      <label style="margin-top:10px">الكسر اللي المحل بيخصمه</label><div class="seg" id="skSeg"></div></div>
+    <div class="out"><div class="sub" style="margin:0">هتاخد النهاردة</div><div class="big"><span class="n" id="sv">—</span><small>جنيه</small></div>
+      <div class="sub" id="sv2"></div><div class="sub" id="sv3"></div></div>
+  </div></div>
+  <div class="card"><div class="calc">
+    <div><h3 style="font-size:16px;margin-bottom:10px">زكاة الذهب</h3>
+      <label>العيار</label><div class="seg" id="zSeg"></div>
+      <div class="two" style="margin-top:10px"><div><label>الوزن (جرام)</label><input id="zw" type="number" inputmode="decimal" value="100" min="0"></div>
+      <div><label>نصاب عيارك</label><div class="out" style="padding:12px 14px"><div class="big" style="font-size:22px;margin:0"><span class="n" id="zn">—</span><small>جرام</small></div></div></div></div></div>
+    <div class="out"><div class="sub" style="margin:0">قيمة الدهب بسعر الصاغة</div><div class="big"><span class="n" id="zv">—</span><small>جنيه</small></div>
+      <div class="sub" id="zz">—</div></div>
+  </div><div class="note">النصاب 85 جرام من عيار 24، وبيتحول لعيارك (85 × 24 ÷ العيار). الزكاة 2.5% من قيمة الدهب بعد مرور سنة هجرية على بلوغ النصاب، ومش على كل جرام بتملكه النهاردة. الدهب المستعمل للزينة فيه خلاف بين العلماء. القيمة بسعر الصاغة المسجل في الصفحة.</div></div>
+</section>
+
+<section id="alert">
+  <h2>تنبيه السعر <span>يشتغل والصفحة مفتوحة</span></h2>
+  <div class="card"><div class="calc">
+    <div><h3 style="font-size:16px;margin-bottom:10px">نبّهني لما الجرام ينزل تحت</h3>
+      <label>العيار</label><div class="seg" id="aSeg"></div>
+      <label style="margin-top:10px">السعر المستهدف للجرام (جنيه)</label><input id="at" type="number" inputmode="decimal" value="5500" min="1">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn" id="aAdd" type="button">حفظ التنبيه</button><button class="btn ghost" id="aPerm" type="button">فعّل إشعارات المتصفح</button></div></div>
+    <div class="out"><div class="sub" style="margin:0">سعر الصاغة المتوقع دلوقتي</div><div class="big"><span class="n" id="aNow">—</span><small>جنيه</small></div>
+      <div class="sub" id="aSub">—</div></div>
+  </div></div>
+  <div class="card" id="aList"></div>
+  <div class="card"><div class="note">التنبيه بيتقارن كل 30 ثانية طول ما الصفحة مفتوحة، حتى لو في تاب تاني، وبيتأكد تاني أول ما تفتح الصفحة. إشعار المتصفح بيظهر وانت فاتح الصفحة أو سايبها في الخلفية، ومحتاج إذن منك مرة واحدة. اللي مش ممكن من غير سيرفر: إن الإشعار يوصلك وانت قافل الصفحة خالص. الرقم اللي بيتابع = سعر الصاغة المتوقع، يعني المحسوب من الأونصة العالمية + فرق السوق النهاردة، لأن الصاغة المسجلة بتتغير مرة في اليوم.</div></div>
 </section>
 
 <div class="ad" data-slot="footer" aria-label="مساحة إعلانية"><span>مساحة إعلانية · راعي طلقة</span></div>
@@ -201,7 +261,7 @@ const POUND=44899;
 const CBE={USD:[53.82,53.96],EUR:[57.47,57.63],GBP:[68.73,68.93],SAR:[14.34,14.38],CHF:[62.21,62.39],CAD:[37.47,37.57],JPY:[33.08,33.17]};
 const CUR=[['USD','الدولار الأمريكي',1],['EUR','اليورو',1],['GBP','الجنيه الإسترليني',1],['SAR','الريال السعودي',1],['AED','الدرهم الإماراتي',1],['KWD','الدينار الكويتي',1],['QAR','الريال القطري',1],['CHF','الفرنك السويسري',1],['CAD','الدولار الكندي',1],['JPY','الين الياباني (100)',100]];
 const FUEL=[['بنزين 80',22.75,'لتر'],['بنزين 92',24.50,'لتر'],['بنزين 95',26.50,'لتر'],['السولار',22.50,'لتر'],['الكيروسين',22.50,'لتر'],['غاز السيارات (CNG)',15.50,'متر مكعب'],['أسطوانة بوتاجاز منزلية 12.5 كجم',300,'أسطوانة'],['أسطوانة بوتاجاز تجارية 25 كجم',600,'أسطوانة']];
-const S={egp:null,fx:null,fxAt:null,xau:null,xauAt:null,xau0:null,hist:[],fxSnap:false,xauSnap:false};
+const S={egp:null,fx:null,fxAt:null,xau:null,xauAt:null,xau0:null,hist:[],fxSnap:false,xauSnap:false,ag:null,agAt:null,agSnap:false};
 const SNAP={ready:false,fx:null,egp:null,fxAt:null,xau:null,xauAt:null};
 const $=id=>document.getElementById(id);
 const f=(v,d=2)=>v==null||!isFinite(v)?'—':v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -217,6 +277,7 @@ function renderGold(){
     return `<div class="row"><b>${n}${c?'<span class="tag">محسوب من 21</span>':''}</b><div class="v g n">${f(p,0)}</div><div class="d">محسوب من الأونصة الآن: <b class="n">${f(pa,0)}</b> · فرق السوق المحلي: <b class="n">${pr==null?'—':(pr>0?'+':'')+f(pr,1)}%</b></div></div>`}).join('');
   const pp=parity(21);const pr=pp?(POUND/(pp*8)-1)*100:null;
   h+=`<div class="row"><b>الجنيه الذهب (8 جرام عيار 21)</b><div class="v g n">${f(POUND,0)}</div><div class="d">محسوب من الأونصة الآن: <b class="n">${f(pp&&pp*8,0)}</b> · فرق السوق المحلي: <b class="n">${pr==null?'—':(pr>0?'+':'')+f(pr,1)}%</b></div></div>`;
+  [5,10,20].forEach(g=>{h+=`<div class="row"><b>سبيكة ${g} جرام<span class="tag">عيار 24</span></b><div class="v g n">${f(SHOP[24]*g,0)}</div><div class="d">بسعر الصاغة قبل المصنعية · محسوب من الأونصة الآن: <b class="n">${f(parity(24)*g,0)}</b></div></div>`});
   $('goldRows').innerHTML=h;
   const p21=parity(21); if(p21){const pc=(SHOP[21]/p21-1)*100;chip($('premChip'),`أعلى من السعر العالمي المحسوب بـ <bdi>${f(pc,1)}%</bdi>`,0)}
 }
@@ -247,15 +308,89 @@ function renderCalc(){
   const c=$('cc').value,per=CUR.find(x=>x[0]===c)[2],r=S.fx&&S.fx[c],a=+$('ca').value||0;
   if(r&&S.egp){const rate=S.egp/r*per;if(dir===1){$('cv').textContent=f(a*rate/per);$('cu').textContent='جنيه'}else{$('cv').textContent=f(a/rate*per,2);$('cu').textContent=c==='JPY'?'ين':c}}else{$('cv').textContent='—'}
   const ft=FUEL[+$('ft').value];$('fv').textContent=f(ft[1]*(+$('fl').value||0));
+  renderCalc2();
 }
-let kSel=21,bSel=21,dir=1;
+function renderCalc2(){
+  const sk=+sSel,g=+$('sw').value||0,p=SHOP[sk]*(1-skCut/100);
+  $('sv').textContent=f(g*p,0);
+  $('sv2').textContent=`سعر الجرام بعد الكسر ${skCut}%: ${f(p,0)} جنيه · الصاغة المسجلة ${f(SHOP[sk],0)}`;
+  const buy=+$('sb').value||0;
+  if(buy>0&&g>0){const d=g*(p-buy);$('sv3').innerHTML=d<0?`خسارة لو بعت: <b class="n">${f(-d,0)}</b> جنيه (${f(-d/(buy*g)*100,1)}%)`:`مكسب لو بعت: <b class="n">${f(d,0)}</b> جنيه`}
+  else $('sv3').textContent='اكتب سعر الشراء لو عايز تعرف هتخسر كام. المصنعية مش بترجع عند البيع.';
+  const zk=+zSel,zw=+$('zw').value||0,nisab=85*24/zk,val=zw*SHOP[zk];
+  $('zn').textContent=f(nisab,1);$('zv').textContent=f(val,0);
+  $('zz').innerHTML=zw>=nisab?`بلغت النصاب · الزكاة 2.5% = <b class="n">${f(val*0.025,0)}</b> جنيه`:`أقل من النصاب بـ <b class="n">${f(nisab-zw,1)}</b> جرام من عيار ${zk}، فمفيش زكاة`;
+  const an=proj(+aSel);
+  if(an!=null){$('aNow').textContent=f(an,0);$('aSub').textContent=`عيار ${aSel} · الصاغة المسجلة ${f(SHOP[aSel],0)} جنيه · بيتحرك مع الأونصة`}
+  else{$('aNow').textContent='—';$('aSub').textContent='مستني سعر الأونصة'}
+}
+function proj(k){const pa=parity(k),p21=parity(21);if(pa==null||p21==null||!p21)return null;return pa*(SHOP[21]/p21)}
+function renderSilver(){
+  const g999=S.ag&&S.egp?S.ag/OZ*S.egp:null,g925=g999==null?null:g999*0.925;
+  let h=`<div class="row"><b>أونصة الفضة عالميًا<span class="tag">مباشر</span></b><div class="v n">${f(S.ag)}</div><div class="d">دولار${S.agAt?' · تحديث المصدر '+hm(S.agAt):''}${S.agSnap?' · نسخة محفوظة':''}</div></div>`;
+  h+=`<div class="row"><b>جرام الفضة عيار 999</b><div class="v n">${f(g999)}</div><div class="d">محسوب من الأونصة × سعر الدولار (${f(S.egp)} جنيه للدولار)</div></div>`;
+  h+=`<div class="row"><b>جرام الفضة عيار 925</b><div class="v n">${f(g925)}</div><div class="d">نفس السعر × 0.925</div></div>`;
+  $('agRows').innerHTML=h;
+  if(S.agAt)$('agStamp').textContent=(S.agSnap?'نسخة محفوظة · ':'مباشر · ')+`تحديث المصدر ${hm(S.agAt)}`;
+}
+let HIST=[],hRange=30;
+function renderHist(){
+  if(!HIST.length){$('hChart').innerHTML='<div class="sub" style="padding:10px 0">تاريخ السعر لسه بيتجمع.</div>';return}
+  const last=new Date(HIST[HIST.length-1].d+'T00:00:00Z'),cut=new Date(last.getTime()-(hRange-1)*86400000);
+  let pts=HIST.filter(p=>new Date(p.d+'T00:00:00Z')>=cut);
+  if(pts.length<2)pts=HIST.slice(-2);
+  const W=340,Hh=150,pad=8,vals=pts.map(p=>p.k21),mn=Math.min(...vals),mx=Math.max(...vals),r=mx-mn||1;
+  const x=i=>pad+i/(pts.length-1)*(W-2*pad),y=v=>Hh-24-((v-mn)/r)*(Hh-24-pad);
+  const line=pts.map((p,i)=>`${x(i).toFixed(1)},${y(p.k21).toFixed(1)}`).join(' ');
+  const area=`${pad},${Hh-18} ${line} ${W-pad},${Hh-18}`;
+  $('hChart').innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none">
+<defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0b429" stop-opacity=".32"/><stop offset="1" stop-color="#f0b429" stop-opacity="0"/></linearGradient></defs>
+<polygon points="${area}" fill="url(#hg)"/><polyline points="${line}" fill="none" stroke="#f0b429" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>
+<circle cx="${x(pts.length-1).toFixed(1)}" cy="${y(pts[pts.length-1].k21).toFixed(1)}" r="3" fill="#ffd873"/></svg>`;
+  $('hAx').innerHTML=`<span>أعلى ${f(mx,0)} جنيه</span><span>أدنى ${f(mn,0)} جنيه</span>`;
+  const a=pts[0].k21,b=pts[pts.length-1].k21,d=b-a,pct=a?d/a*100:0;
+  const dayAgo=new Date(last.getTime()-30*86400000),past=HIST.filter(p=>new Date(p.d+'T00:00:00Z')<=dayAgo).pop()||HIST[0];
+  const pastDays=Math.round((last-new Date(past.d+'T00:00:00Z'))/86400000),base=past.k21,dp=base?((b/base-1)*100):0;
+  const fmtDay=d=>dm(new Date(d+'T00:00:00Z'));
+  $('histStamp').textContent=`${pts.length} نقطة · ${fmtDay(pts[0].d)} لـ ${fmtDay(pts[pts.length-1].d)}`;
+  $('hRows').innerHTML=`<div class="row"><b>التغير في الفترة</b><div class="v n" style="color:${d<0?'var(--down)':d>0?'var(--up)':'var(--mute)'}">${d>0?'+':''}${f(pct,1)}%</div><div class="d">من <b class="n">${f(a,0)}</b> لـ <b class="n">${f(b,0)}</b> جنيه للجرام عيار ٢١ (${d>0?'+':''}${f(d,0)} جنيه)</div></div>
+<div class="row"><b>${pastDays>=25?'أغلى ولا أرخص من الشهر اللي فات':'مقارنة بأقدم نقطة عندنا'}</b><div class="v n" style="color:${dp<0?'var(--down)':dp>0?'var(--up)':'var(--mute)'}">${dp>0?'+':''}${f(dp,1)}%</div><div class="d">آخر ${pastDays} يوم · ${fmtDay(past.d)} كان الجرام المحسوب <b class="n">${f(base,0)}</b> جنيه</div></div>`;
+}
+function alertsGet(){try{return JSON.parse(localStorage.getItem('talqa_alerts_v1')||'[]')}catch(e){return []}}
+function alertsSet(a){try{localStorage.setItem('talqa_alerts_v1',JSON.stringify(a))}catch(e){}}
+function renderAlertList(){
+  const list=alertsGet();
+  $('aList').innerHTML=list.length?list.map((a,i)=>{const p=proj(a.k),dist=p==null?null:p-a.target;
+    return `<div class="row"><b>عيار ${a.k} تحت ${f(a.target,0)} جنيه</b><div class="x" data-i="${i}">مسح</div><div class="d">${p==null?'مستني السعر':(dist<=0?`<span style="color:var(--gold2)">وصل · السعر دلوقتي ${f(p,0)}</span>`:`فاضل <b class="n">${f(dist,0)}</b> جنيه · السعر دلوقتي <b class="n">${f(p,0)}</b>`)}</div></div>`}).join(''):'<div class="row"><b>مفيش تنبيهات محفوظة</b><div class="d">حدد عيار وسعر واضغط «حفظ التنبيه».</div></div>';
+  [...$('aList').querySelectorAll('.x')].forEach(b=>b.onclick=()=>{const l=alertsGet();l.splice(+b.dataset.i,1);alertsSet(l);renderAlertList();});
+}
+function notifyAlerts(fired){
+  const bar=$('alertBar');
+  bar.className='alertbar on';
+  bar.innerHTML=`<button class="x" type="button" id="abClose">إخفاء</button><b>الدهب نزل تحت هدفك.</b> ${fired.map(a=>`عيار ${a.k} بقى ${f(proj(a.k),0)} جنيه (هدفك ${f(a.target,0)})`).join(' · ')}`;
+  $('abClose').onclick=()=>{bar.className='alertbar';bar.innerHTML=''};
+  if(window.Notification&&Notification.permission==='granted'){try{new Notification('طلقة: الدهب نزل تحت هدفك',{body:fired.map(a=>`عيار ${a.k}: ${f(proj(a.k),0)} جنيه (هدفك ${f(a.target,0)})`).join('\n'),icon:'icon-192.png',tag:'talqa-alert'})}catch(e){}}
+}
+function checkAlerts(){
+  const list=alertsGet();const fired=[];
+  list.forEach(a=>{const p=proj(a.k);if(p==null)return;
+    if(p<=a.target){if(!a.fired){a.fired=Date.now();fired.push(a)}}else if(a.fired){a.fired=0}});
+  alertsSet(list);if(fired.length)notifyAlerts(fired);renderAlertList();
+}
+let kSel=21,bSel=21,dir=1,sSel=21,zSel=21,aSel=21,skCut=3;
 function seg(id,cb,def){const el=$(id);[24,21,18,14].forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent='عيار '+k;if(k===def)b.className='a';b.onclick=()=>{[...el.children].forEach(x=>x.className='');b.className='a';cb(k);renderCalc()};el.appendChild(b)})}
 function init(){
   $('fuelRows').innerHTML=FUEL.map(([n,p,u])=>`<div class="row"><b>${n}</b><div class="v g n">${f(p,p<100?2:0)}</div><div class="d">جنيه / ${u}</div></div>`).join('');
   $('cc').innerHTML=CUR.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('');
   $('ft').innerHTML=FUEL.slice(0,6).map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('');
-  seg('kSeg',k=>kSel=k,21);seg('bSeg',k=>bSel=k,21);
-  ['gw','gm','bud','ca','cc','fl','ft'].forEach(i=>$(i).addEventListener('input',renderCalc));
+  seg('kSeg',k=>kSel=k,21);seg('bSeg',k=>bSel=k,21);seg('sSeg',k=>sSel=k,21);seg('zSeg',k=>zSel=k,21);seg('aSeg',k=>aSel=k,21);
+  [[2,'2%'],[3,'3%'],[5,'5%'],[8,'8%']].forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(v===skCut)b.className='a';b.onclick=()=>{[...$('skSeg').children].forEach(x=>x.className='');b.className='a';skCut=v;renderCalc()};$('skSeg').appendChild(b)});
+  [[7,'أسبوع'],[30,'شهر'],[365,'سنة']].forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(v===hRange)b.className='a';b.onclick=()=>{[...$('hSeg').children].forEach(x=>x.className='');b.className='a';hRange=v;renderHist()};$('hSeg').appendChild(b)});
+  ['gw','gm','bud','ca','cc','fl','ft','sw','sb','zw','at'].forEach(i=>$(i).addEventListener('input',renderCalc));
+  $('aAdd').onclick=()=>{const k=+aSel,t=+$('at').value||0;if(!(t>0))return;
+    if(window.Notification&&Notification.permission==='default')Notification.requestPermission();
+    const l=alertsGet();l.push({k,target:t,fired:0});alertsSet(l);renderAlertList();checkAlerts()};
+  $('aPerm').onclick=()=>{if(window.Notification){Notification.requestPermission().then(p=>{$('aPerm').textContent=p==='granted'?'الإشعارات مفعّلة':'الإشعارات مش مفعّلة'})}else $('aPerm').textContent='المتصفح مش بيدعم الإشعارات'};
   $('dir1').onclick=()=>{dir=1;$('dir1').className='a';$('dir2').className='';renderCalc()};
   $('dir2').onclick=()=>{dir=2;$('dir2').className='a';$('dir1').className='';renderCalc()};
   renderGold();renderFx();renderCalc();
@@ -265,6 +400,7 @@ async function loadSnap(){try{const j=await (await fetch('data.json',{cache:'no-
   if(v.usd_egp&&typeof v.usd_egp.value==='number'){SNAP.egp=v.usd_egp.value;SNAP.fxAt=v.usd_egp.at?new Date(v.usd_egp.at):null}
   if(v.fx_rates&&v.fx_rates.value&&typeof v.fx_rates.value==='object'){SNAP.fx=v.fx_rates.value}
   if(v.gold_usd_oz&&typeof v.gold_usd_oz.value==='number'){SNAP.xau=v.gold_usd_oz.value;SNAP.xauAt=v.gold_usd_oz.at?new Date(v.gold_usd_oz.at):null}
+  if(v.silver_usd_oz&&typeof v.silver_usd_oz.value==='number'){SNAP.ag=v.silver_usd_oz.value;SNAP.agAt=v.silver_usd_oz.at?new Date(v.silver_usd_oz.at):null}
   SNAP.ready=true}catch(e){SNAP.ready=false}}
 async function loadFx(){try{const j=await (await fetch('https://open.er-api.com/v6/latest/USD')).json();if(j.result!=='success')throw 0;
   S.fx=j.rates;S.egp=j.rates.EGP;S.fxAt=new Date(j.time_last_update_unix*1000);S.fxSnap=false;renderAll()}catch(e){
@@ -274,8 +410,12 @@ async function loadXau(){try{const j=await (await fetch('https://api.gold-api.co
   S.xau=j.price;S.xauAt=new Date(j.updatedAt);S.xauSnap=false;if(S.xau0==null)S.xau0=S.xau;S.hist.push(S.xau);if(S.hist.length>60)S.hist.shift();renderAll();status(true,'مباشر')}catch(e){
   if(SNAP.xau!=null){S.xau=SNAP.xau;S.xauAt=SNAP.xauAt;S.xauSnap=true;if(S.xau0==null)S.xau0=S.xau;S.hist.push(S.xau);if(S.hist.length>60)S.hist.shift();renderAll();status(false,'نسخة محفوظة · '+(SNAP.xauAt?hm(SNAP.xauAt):'data.json'))}
   else status(false,'تعذر تحديث الذهب')}}
-function renderAll(){renderTop();renderGold();renderFx();renderCalc()}
-init();loadSnap().finally(()=>{loadFx();loadXau();setInterval(loadXau,30000);setInterval(loadFx,600000)});
+async function loadAg(){try{const j=await (await fetch('https://api.gold-api.com/price/XAG')).json();if(typeof j.price!=='number')throw 0;
+  S.ag=j.price;S.agAt=new Date(j.updatedAt);S.agSnap=false;renderAll()}catch(e){
+  if(SNAP.ag!=null){S.ag=SNAP.ag;S.agAt=SNAP.agAt;S.agSnap=true;renderAll()}}}
+async function loadHist(){try{const j=await (await fetch('history.json',{cache:'no-store'})).json();HIST=(j.points||[]).filter(p=>p&&p.d&&p.k21);renderHist()}catch(e){}}
+function renderAll(){renderTop();renderGold();renderSilver();renderFx();renderCalc();renderHist();checkAlerts()}
+init();loadHist();loadSnap().finally(()=>{loadFx();loadXau();loadAg();setInterval(()=>{loadXau();loadAg()},30000);setInterval(loadFx,600000)});
 </script>
 </body>
 </html>
