@@ -1,20 +1,20 @@
 {
-  "fetched_at": "2026-12-29T21:53:08.881Z",
-  "refreshed_at": "2026-12-29T21:53:08.881Z",
+  "fetched_at": "2026-12-29T22:14:00.007Z",
+  "refreshed_at": "2026-12-29T22:14:00.007Z",
   "values": {
     "gold_usd_oz": {
-      "value": 3543.01001,
+      "value": 3542.929932,
       "source": "https://api.gold-api.com/price/XAU",
-      "at": "2026-12-29T21:52:54Z",
+      "at": "2026-12-29T22:13:54Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-29T21:53:08.881Z"
+      "fetched_at": "2026-12-29T22:14:00.007Z"
     },
     "usd_egp": {
       "value": 53.881803,
       "source": "https://open.er-api.com/v6/latest/USD",
       "at": "2026-12-29T00:02:31.000Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-29T21:53:08.881Z"
+      "fetched_at": "2026-12-29T22:14:00.007Z"
     },
     "fx_rates": {
       "value": {
@@ -188,7 +188,7 @@
       "source": "https://open.er-api.com/v6/latest/USD",
       "at": "2026-12-29T00:02:31.000Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-29T21:53:08.881Z"
+      "fetched_at": "2026-12-29T22:14:00.007Z"
     },
     "egp_per_gram": {
       "computed": true,
@@ -196,12 +196,31 @@
       "k21": 5370,
       "k18": 4603,
       "k14": 3580,
-      "gold_pound_21": 42964,
-      "at": "2026-12-29T21:52:54Z",
+      "gold_pound_21": 42963,
+      "at": "2026-12-29T22:13:54Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-29T21:53:08.881Z",
+      "fetched_at": "2026-12-29T22:14:00.007Z",
       "computed_from": {
-        "gold_at": "2026-12-29T21:52:54Z",
+        "gold_at": "2026-12-29T22:13:54Z",
+        "fx_at": "2026-12-29T00:02:31.000Z"
+      }
+    },
+    "silver_usd_oz": {
+      "value": 41.202499,
+      "source": "https://api.gold-api.com/price/XAG",
+      "at": "2026-12-29T22:13:53Z",
+      "at_kind": "source",
+      "fetched_at": "2026-12-29T22:14:00.007Z"
+    },
+    "egp_per_gram_silver": {
+      "computed": true,
+      "g999": 71.38,
+      "g925": 66.02,
+      "at": "2026-12-29T22:13:53Z",
+      "at_kind": "source",
+      "fetched_at": "2026-12-29T22:14:00.007Z",
+      "computed_from": {
+        "silver_at": "2026-12-29T22:13:53Z",
         "fx_at": "2026-12-29T00:02:31.000Z"
       }
     }
