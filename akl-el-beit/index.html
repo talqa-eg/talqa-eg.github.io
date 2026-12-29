@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>أكل البيت — وصفات مصرية من اللي عندك في البيت</title>
+<meta name="description" content="اكتب المكونات اللي عندك في البيت، والموقع يقترح وصفات مصرية سهلة واقتصادية بمقادير محسوبة على عدد الأفراد، مع بدائل للمكونات الناقصة وتكلفة تقريبية بالجنيه.">
+<meta name="theme-color" content="#1f6b4a">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://talqa-eg.github.io/akl-el-beit/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="أكل البيت — وصفات مصرية من اللي عندك">
+<meta property="og:description" content="اختار مكوناتك، واعرف تطبخ إيه النهاردة: وصفات بيت مصري بمقادير على عددكم وتكلفة تقريبية.">
+<meta property="og:url" content="https://talqa-eg.github.io/akl-el-beit/">
+<meta property="og:image" content="https://talqa-eg.github.io/akl-el-beit/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"أكل البيت","url":"https://talqa-eg.github.io/akl-el-beit/","inLanguage":"ar","description":"وصفات بيت مصري من المكونات الموجودة عندك، بمقادير محسوبة على عدد الأفراد وتكلفة تقريبية."}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">🍲</span>
+    <div><h1>أكل البيت</h1><p>وصفات مصرية من اللي عندك</p></div>
+  </div>
+  <button class="ghost" id="resetBtn" type="button">مسح الاختيار</button>
+</header>
+
+<main id="view"></main>
+
+<nav class="tabs" aria-label="أقسام الموقع">
+  <button data-view="home" class="on" type="button"><i>🍳</i>عندي إيه</button>
+  <button data-view="fav" type="button"><i>♥</i>المفضلة</button>
+  <button data-view="plan" type="button"><i>📅</i>الخطة</button>
+  <button data-view="left" type="button"><i>♻️</i>بواقي</button>
+</nav>
+
+<div id="sheet" role="dialog" aria-modal="true"></div>
+
+<div id="timerbar" hidden>
+  <span class="time">00:00</span>
+  <span class="lab"></span>
+  <button data-stoptimer="1" type="button">وقف</button>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="ingredients.js"></script>
+<script src="recipes.js"></script>
+<script src="recipes2.js"></script>
+<script src="recipes3.js"></script>
+<script src="recipes4.js"></script>
+<script src="recipes5.js"></script>
+<script src="extras.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="Cairo,Tahoma,Arial,sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f6b4a"/><stop offset="1" stop-color="#37a074"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#g)"/>
+<circle cx="1010" cy="140" r="150" fill="#ffffff" opacity="0.08"/>
+<circle cx="180" cy="520" r="190" fill="#ffffff" opacity="0.06"/>
+<text x="600" y="250" text-anchor="middle" fill="#ffffff" font-size="96" font-weight="700">أكل البيت</text>
+<text x="600" y="340" text-anchor="middle" fill="#d8ffe9" font-size="42">وصفات مصرية من اللي عندك في البيت</text>
+<text x="600" y="430" text-anchor="middle" fill="#ffffff" font-size="34" opacity="0.9">مقادير على عدد الأفراد · تكلفة بالجنيه · بدائل للمكونات الناقصة</text>
+</svg>
