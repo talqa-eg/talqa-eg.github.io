@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T13:09:17.306Z",
+ "updated": "2026-12-30T14:09:41.190Z",
  "note": "Daily close of the market data written by scripts/refresh.mjs. One point per Cairo day (last run of the day).",
  "points": [
   {
@@ -186,12 +186,12 @@
   },
   {
    "d": "2026-12-30",
-   "xau": 3528.13,
+   "xau": 3544.73,
    "usd": 53.82,
-   "k21": 5342,
-   "k24": 6105,
-   "xag": 40.78,
-   "g999": 70.57
+   "k21": 5367,
+   "k24": 6134,
+   "xag": 41.4,
+   "g999": 71.63
   }
  ]
 }
