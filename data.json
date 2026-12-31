@@ -1,20 +1,20 @@
 {
-  "fetched_at": "2026-12-31T11:53:44.508Z",
-  "refreshed_at": "2026-12-31T11:53:44.508Z",
+  "fetched_at": "2026-12-31T13:07:49.235Z",
+  "refreshed_at": "2026-12-31T13:07:49.235Z",
   "values": {
     "gold_usd_oz": {
-      "value": 3561,
+      "value": 3552.040039,
       "source": "https://api.gold-api.com/price/XAU",
-      "at": "2026-12-31T11:53:27Z",
+      "at": "2026-12-31T13:07:27Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-31T11:53:44.508Z"
+      "fetched_at": "2026-12-31T13:07:49.235Z"
     },
     "usd_egp": {
       "value": 53.44689,
       "source": "https://open.er-api.com/v6/latest/USD",
       "at": "2026-12-31T00:02:31.000Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-31T11:53:44.508Z"
+      "fetched_at": "2026-12-31T13:07:49.235Z"
     },
     "fx_rates": {
       "value": {
@@ -188,39 +188,39 @@
       "source": "https://open.er-api.com/v6/latest/USD",
       "at": "2026-12-31T00:02:31.000Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-31T11:53:44.508Z"
+      "fetched_at": "2026-12-31T13:07:49.235Z"
     },
     "egp_per_gram": {
       "computed": true,
-      "k24": 6119,
-      "k21": 5354,
-      "k18": 4589,
-      "k14": 3569,
-      "gold_pound_21": 42833,
-      "at": "2026-12-31T11:53:27Z",
+      "k24": 6104,
+      "k21": 5341,
+      "k18": 4578,
+      "k14": 3560,
+      "gold_pound_21": 42726,
+      "at": "2026-12-31T13:07:27Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-31T11:53:44.508Z",
+      "fetched_at": "2026-12-31T13:07:49.235Z",
       "computed_from": {
-        "gold_at": "2026-12-31T11:53:27Z",
+        "gold_at": "2026-12-31T13:07:27Z",
         "fx_at": "2026-12-31T00:02:31.000Z"
       }
     },
     "silver_usd_oz": {
-      "value": 42.1595,
+      "value": 41.967499,
       "source": "https://api.gold-api.com/price/XAG",
-      "at": "2026-12-31T11:53:26Z",
+      "at": "2026-12-31T13:07:26Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-31T11:53:44.508Z"
+      "fetched_at": "2026-12-31T13:07:49.235Z"
     },
     "egp_per_gram_silver": {
       "computed": true,
-      "g999": 72.45,
-      "g925": 67.01,
-      "at": "2026-12-31T11:53:26Z",
+      "g999": 72.12,
+      "g925": 66.71,
+      "at": "2026-12-31T13:07:26Z",
       "at_kind": "source",
-      "fetched_at": "2026-12-31T11:53:44.508Z",
+      "fetched_at": "2026-12-31T13:07:49.235Z",
       "computed_from": {
-        "silver_at": "2026-12-31T11:53:26Z",
+        "silver_at": "2026-12-31T13:07:26Z",
         "fx_at": "2026-12-31T00:02:31.000Z"
       }
     }
