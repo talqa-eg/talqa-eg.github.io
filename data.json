@@ -1,20 +1,20 @@
 {
-  "fetched_at": "2027-01-02T01:12:18.282Z",
-  "refreshed_at": "2027-01-02T01:12:18.282Z",
+  "fetched_at": "2027-01-02T02:03:31.902Z",
+  "refreshed_at": "2027-01-02T02:03:31.902Z",
   "values": {
     "gold_usd_oz": {
       "value": 3577.629883,
       "source": "https://api.gold-api.com/price/XAU",
-      "at": "2027-01-02T01:12:00Z",
+      "at": "2027-01-02T02:03:30Z",
       "at_kind": "source",
-      "fetched_at": "2027-01-02T01:12:18.282Z"
+      "fetched_at": "2027-01-02T02:03:31.902Z"
     },
     "usd_egp": {
       "value": 53.339942,
       "source": "https://open.er-api.com/v6/latest/USD",
       "at": "2027-01-02T00:02:31.000Z",
       "at_kind": "source",
-      "fetched_at": "2027-01-02T01:12:18.282Z"
+      "fetched_at": "2027-01-02T02:03:31.902Z"
     },
     "fx_rates": {
       "value": {
@@ -188,7 +188,7 @@
       "source": "https://open.er-api.com/v6/latest/USD",
       "at": "2027-01-02T00:02:31.000Z",
       "at_kind": "source",
-      "fetched_at": "2027-01-02T01:12:18.282Z"
+      "fetched_at": "2027-01-02T02:03:31.902Z"
     },
     "egp_per_gram": {
       "computed": true,
@@ -197,30 +197,30 @@
       "k18": 4602,
       "k14": 3579,
       "gold_pound_21": 42947,
-      "at": "2027-01-02T01:12:00Z",
+      "at": "2027-01-02T02:03:30Z",
       "at_kind": "source",
-      "fetched_at": "2027-01-02T01:12:18.282Z",
+      "fetched_at": "2027-01-02T02:03:31.902Z",
       "computed_from": {
-        "gold_at": "2027-01-02T01:12:00Z",
+        "gold_at": "2027-01-02T02:03:30Z",
         "fx_at": "2027-01-02T00:02:31.000Z"
       }
     },
     "silver_usd_oz": {
       "value": 42.261501,
       "source": "https://api.gold-api.com/price/XAG",
-      "at": "2027-01-02T01:11:59Z",
+      "at": "2027-01-02T02:03:30Z",
       "at_kind": "source",
-      "fetched_at": "2027-01-02T01:12:18.282Z"
+      "fetched_at": "2027-01-02T02:03:31.902Z"
     },
     "egp_per_gram_silver": {
       "computed": true,
       "g999": 72.48,
       "g925": 67.04,
-      "at": "2027-01-02T01:11:59Z",
+      "at": "2027-01-02T02:03:30Z",
       "at_kind": "source",
-      "fetched_at": "2027-01-02T01:12:18.282Z",
+      "fetched_at": "2027-01-02T02:03:31.902Z",
       "computed_from": {
-        "silver_at": "2027-01-02T01:11:59Z",
+        "silver_at": "2027-01-02T02:03:30Z",
         "fx_at": "2027-01-02T00:02:31.000Z"
       }
     }
